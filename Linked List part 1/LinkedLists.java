@@ -28,6 +28,22 @@ public class LinkedLists {
         tail.next = newNode;
         tail = newNode;
     }
+    public void add(int idx,int data){
+        Node newNode = new Node(data);
+        Node temp = head;
+        int i = 0;
+        if(idx ==0){
+            addFirst(data);
+            return ;
+        }
+        while(i<idx-1){
+            temp = temp.next;
+            i++;
+        }
+        newNode.next = temp.next;
+        temp.next = newNode;
+
+    }
 
     public Node head;
     public Node tail;
@@ -50,6 +66,7 @@ public class LinkedLists {
         ll.addFirst(1);
         ll.addLast(3);
         ll.addLast(4);
+        ll.add(2 ,5);
         ll.print();
 
 //
