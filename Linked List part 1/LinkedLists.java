@@ -11,6 +11,7 @@ public class LinkedLists {
 
     public void addFirst(int data) {
         Node newNode = new Node(data);
+        size++;
         if (head == null) {
             head = tail = newNode;
             return; /// step 1 create new node
@@ -21,6 +22,7 @@ public class LinkedLists {
 
     public void addLast(int data) {
         Node newNode = new Node(data);
+        size++;
         if (head == null) {
             head = tail = newNode;
             return;
@@ -28,15 +30,18 @@ public class LinkedLists {
         tail.next = newNode;
         tail = newNode;
     }
-    public void add(int idx,int data){
-        Node newNode = new Node(data);
-        Node temp = head;
+
+    public void add(int idx, int data) {
         int i = 0;
-        if(idx ==0){
+        if (idx == 0) {
             addFirst(data);
-            return ;
+            return;
         }
-        while(i<idx-1){
+        Node newNode = new Node(data);
+        size++;
+        Node temp = head;
+
+        while (i < idx - 1) {
             temp = temp.next;
             i++;
         }
@@ -45,9 +50,9 @@ public class LinkedLists {
 
     }
 
-    public Node head;
-    public Node tail;
-    public int size;
+    public static Node head;
+    public static Node tail;
+    public static int size;
 
     public void print() {
         Node temp = head;
@@ -66,7 +71,7 @@ public class LinkedLists {
         ll.addFirst(1);
         ll.addLast(3);
         ll.addLast(4);
-        ll.add(2 ,5);
+        ll.add(2, 5);
         ll.print();
 
 //
