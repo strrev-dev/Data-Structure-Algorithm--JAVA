@@ -49,21 +49,23 @@ public class LinkedLists {
         temp.next = newNode;
 
     }
-     public static int removeFirst(){
-        if(size ==0){
+
+    public static int removeFirst() {
+        if (size == 0) {
             System.out.println("List is empty");
             return Integer.MIN_VALUE;
-        } else if (size==1) {
+        } else if (size == 1) {
             int val = head.data;
             head = tail = null;
-            size =  0;
+            size = 0;
             return val;
         }
-         int val = head.data;
+        int val = head.data;
         head = head.next;
         size--;
         return val;
-     }
+    }
+
     public static int removeLast() {
         if (size == 0) {
             System.out.println("List is empty");
@@ -85,6 +87,19 @@ public class LinkedLists {
         tail = prev; // keep tail pointing to the new last node
         size--;
         return val;
+    }
+
+    public static int iterativeSearch(int key) {
+        Node temp = head;
+        int i = 0;
+        while (temp != null) {
+            if (temp.data == key) { // key is found
+                return i;
+            }
+            temp = temp.next;
+            i++;
+        }
+        return -1;
     }
 
 
@@ -110,11 +125,14 @@ public class LinkedLists {
         ll.addLast(3);
         ll.addLast(4);
         ll.add(2, 5);
-        ll.removeFirst();
-        ll.print();
-        ll.removeLast();
-        ll.print();
+//        ll.removeFirst();
+//        ll.print();
+//        ll.removeLast();
+//        ll.print();
+
         System.out.println("size : " + ll.size);
+        System.out.println("key : " + ll.iterativeSearch(3));
+        System.out.println("key : " + ll.iterativeSearch(10));
 
 //
     }
