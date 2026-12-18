@@ -49,6 +49,44 @@ public class LinkedLists {
         temp.next = newNode;
 
     }
+     public static int removeFirst(){
+        if(size ==0){
+            System.out.println("List is empty");
+            return Integer.MIN_VALUE;
+        } else if (size==1) {
+            int val = head.data;
+            head = tail = null;
+            size =  0;
+            return val;
+        }
+         int val = head.data;
+        head = head.next;
+        size--;
+        return val;
+     }
+    public static int removeLast() {
+        if (size == 0) {
+            System.out.println("List is empty");
+            return Integer.MIN_VALUE;
+        } else if (size == 1) {
+            int val = head.data;
+            head = tail = null;
+            size = 0;
+            return val;
+        }
+
+        Node prev = head;
+        for (int i = 0; i < size - 2; i++) {
+            prev = prev.next;
+        }
+
+        int val = prev.next.data;
+        prev.next = null;
+        tail = prev; // keep tail pointing to the new last node
+        size--;
+        return val;
+    }
+
 
     public static Node head;
     public static Node tail;
@@ -72,7 +110,11 @@ public class LinkedLists {
         ll.addLast(3);
         ll.addLast(4);
         ll.add(2, 5);
+        ll.removeFirst();
         ll.print();
+        ll.removeLast();
+        ll.print();
+        System.out.println("size : " + ll.size);
 
 //
     }
