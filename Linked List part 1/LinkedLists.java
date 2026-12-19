@@ -101,6 +101,25 @@ public class LinkedLists {
         }
         return -1;
     }
+     public static int helper(Node head, int key){
+        // base case
+         if(head == null){
+             return -1;
+         }
+         if(head.data == key){
+             return 0;
+         }
+         //recursion step
+
+         int idx = helper(head.next, key);
+         if(idx == -1){
+             return -1;
+         }
+         return idx+1 ;
+     }
+     public static int recSearch(int key){
+        return helper(head, key);
+     }
 
 
     public static Node head;
@@ -131,8 +150,10 @@ public class LinkedLists {
 //        ll.print();
 
         System.out.println("size : " + ll.size);
-        System.out.println("key : " + ll.iterativeSearch(3));
-        System.out.println("key : " + ll.iterativeSearch(10));
+//        System.out.println("key : " + ll.iterativeSearch(3));
+//        System.out.println("key : " + ll.iterativeSearch(10));
+        System.out.println("key : " + ll.recSearch(3));
+        System.out.println("key : " + ll.recSearch(10));
 
 //
     }
